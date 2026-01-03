@@ -1,0 +1,113 @@
+:root {
+    --bg: #0b0f1a;
+    --card: #161b2c;
+    --accent: #00d2ff;
+    --text: #f8fafc;
+    --success: #00ff88;
+    --warning: #ffb300;
+    --danger: #ff4b5c;
+}
+
+body {
+    font-family: 'Tajawal', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0; padding: 15px; direction: rtl;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.container { max-width: 600px; margin: auto; }
+
+header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 15px; background: var(--card); border-radius: 20px;
+    margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.05);
+}
+
+h1 { font-size: 1.2rem; margin: 0; color: var(--accent); }
+
+.stats-mini { font-size: 0.8rem; color: #94a3b8; margin-top: 5px; }
+
+.btn-settings-icon {
+    background: #1e293b; border: none; color: white; padding: 10px;
+    border-radius: 12px; cursor: pointer; font-size: 0.9rem;
+}
+
+.input-card {
+    background: var(--card); padding: 20px; border-radius: 20px;
+    margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.05);
+}
+
+.form-grid { display: flex; flex-direction: column; gap: 12px; }
+
+input {
+    background: #0b0f1a; border: 1px solid #2d3748; color: white;
+    padding: 14px; border-radius: 12px; outline: none; transition: 0.3s;
+}
+
+input:focus { border-color: var(--accent); box-shadow: 0 0 10px rgba(0, 210, 255, 0.1); }
+
+.btn-primary { 
+    background: linear-gradient(45deg, var(--accent), #00a2ff); 
+    color: #0b0f1a; font-weight: bold; border: none; 
+    padding: 14px; border-radius: 12px; cursor: pointer;
+}
+
+#searchInput { width: 100%; margin-bottom: 15px; box-sizing: border-box; }
+
+/* تصميم الخانات (Cards) */
+.cards-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+}
+
+.member-card {
+    background: var(--card); padding: 15px; border-radius: 18px;
+    border: 1px solid rgba(255,255,255,0.03); position: relative;
+    animation: fadeIn 0.4s ease;
+}
+
+.card-info h4 { margin: 0 0 8px 0; font-size: 1rem; color: var(--text); }
+.card-info p { margin: 2px 0; font-size: 0.75rem; color: #94a3b8; }
+
+.status-badge {
+    display: inline-block; padding: 3px 8px; border-radius: 6px;
+    font-size: 0.7rem; font-weight: bold; margin-top: 8px;
+}
+
+.active { background: rgba(0, 255, 136, 0.1); color: var(--success); }
+.warning { background: rgba(255, 179, 0, 0.1); color: var(--warning); }
+.expired { background: rgba(255, 75, 92, 0.1); color: var(--danger); }
+.frozen { background: rgba(148, 163, 184, 0.1); color: #94a3b8; }
+
+.card-actions {
+    display: flex; justify-content: space-around; margin-top: 15px;
+    border-top: 1px solid rgba(255,255,255,0.05); padding-top: 10px;
+}
+
+.card-actions button {
+    background: none; border: none; font-size: 1.2rem; cursor: pointer;
+}
+
+/* Modal */
+.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+         background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); z-index: 2000; }
+
+.modal-content { 
+    background: var(--card); width: 85%; max-width: 400px; margin: 15% auto;
+    padding: 25px; border-radius: 25px; border: 1px solid rgba(255,255,255,0.1);
+}
+
+.logs-list { 
+    background: #0b0f1a; border-radius: 15px; padding: 10px; 
+    max-height: 200px; overflow-y: auto; margin: 15px 0;
+}
+
+.log-item { 
+    font-size: 0.8rem; padding: 8px 0; border-bottom: 1px solid #1e293b;
+    display: flex; justify-content: space-between;
+}
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* تعديل للموبايلات الصغيرة */
+@media (max-width: 400px) { .cards-grid { grid-template-columns: 1fr; } }
